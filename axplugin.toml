@@ -1,0 +1,10 @@
+id="SettingsAim"
+name="Settings Aim Special | Version"
+author="Chermodsc || Aldo"
+version="12.0-Special Version"
+versionCode=101
+description="• Enhance your aim precision \n• Enjoy smoother motion and optimized touch response \n• Built for peak Free Fire performance"
+[config]
+webShell="main.html"
+minHeight=252.3
+minWidth=200

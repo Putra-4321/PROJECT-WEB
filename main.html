@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SETTINGS-AIM</title>
+          <link rel="stylesheet" href="https://ChermodAldo.github.io/css_json/styleSetAim.css">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .header {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+        }
+
+        .header h2 {
+            font-size: 1.5rem;
+            margin: 5px 0;
+            color: #ccc;
+        }
+
+        .container {
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            padding: 20px;
+            width: 300px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .toggle-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 20px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, #2196F3, #e91e63);
+            transition: .4s;
+            border-radius: 20px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            width: 14px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background: linear-gradient(90deg, #e91e63, #2196F3);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        #play-button {
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        #play-button:hover {
+            background-color: #45a049;
+        }
+
+        .copyright {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Style untuk splash screen */
+        #splashScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        #splashScreen img {
+            max-width: 80%;
+            max-height: 80%;
+        }
+
+        /* Style untuk notifikasi update */
+        #updateNotification {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #222;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            width: 80%;
+            max-width: 500px;
+        }
+
+        .modal-content h2 {
+            color: #fff;
+        }
+
+        .modal-content p {
+            color: #eee;
+            margin-bottom: 20px;
+        }
+
+        .modal-content button {
+            background-color: #2196F3;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .modal-content button:hover {
+            background-color: #0b7dda;
+        }
+    </style>
+</head>
+<body>
+    <div id="splashScreen">
+        <img src="assets/SA.jpg" alt="Splash Image">
+    </div>
+    <div id="updateNotification" class="modalUpdate" style="display:none;">
+        <div class="modal-content">
+            <h2 id="updateTitle"></h2>
+            <p id="updateDescription"></p>
+            <button id="updateButton"></button>
+        </div>
+    </div>
+    <div id="particles-js"></div>
+    <div class="supportModalWrapper" id="supportModal">
+    <div class="modal-content">
+
+      <img src="assets/Logo.png" alt="Heart" class="heart-img" />
+      <span class="close-btn">&times;</span>
+      <h1 class="gradient-text">Support Me?</h1>
+      <button id="donate-btn" class="donate-btn">Click here</button>
+
+      <div class="media-sosial">
+        <i id="tiktokButton" class="fa-brands fa-tiktok tiktok"></i>
+        <i id="whatsappButton" class="fa-brands fa-whatsapp whatsapp"></i>
+        <i id="telegramButton" class="fa-brands fa-telegram telegram"></i>
+      </div>
+    </div>
+  </div>
+  
+    <div class="header">
+        <h1>SETTINGS AIM</h1>
+        <h2>Version 12.0 WEB UI</h2>
+    </div>
+    <div class="container">
+    <!-- Game Card (auto info) -->
+<div class="game-card">
+  <div class="game-info">
+    <img id="myImg" class="game-icon" src="" alt="Game Icon">
+    <div>
+      <div id="gameName" class="game-name">Loading...</div>
+      <div id="gamePkg" class="game-package">--</div>
+    </div>
+  </div>
+  <div class="game-version">
+    <div id="gameVersionName" class="version-number">-</div>
+    <div id="gameVersionCode" class="version-code">-</div>
+  </div>
+</div>
+
+<div class="toggle-item">
+  <span>Sensitivity (WidthX) V7</span>
+  <label class="toggle-switch" aria-label="Toggle Sensitivity">
+    <input type="checkbox" id="switch-sensitivity">
+    <span class="slider"></span>
+  </label>
+</div>
+<div class="toggle-item">
+  <span>AIMSync Sensitivity</span>
+  <label class="toggle-switch" aria-label="Toggle Downscale Factor">
+    <input type="checkbox" id="switch-tweaking">
+    <span class="slider"></span>
+  </label>
+</div>
+<div class="toggle-item">
+  <span>Touch Responsive</span>
+  <label class="toggle-switch" aria-label="Toggle Touch Responsive">
+    <input type="checkbox" id="switch-touchResponsive">
+    <span class="slider"></span>
+  </label>
+</div>
+<div class="toggle-item">
+  <span>Headtracking Adjust</span>
+  <label class="toggle-switch" aria-label="Toggle Headtracking">
+    <input type="checkbox" id="switch-headtracking">
+    <span class="slider"></span>
+  </label>
+</div>
+<div class="toggle-item">
+  <span>Tweaking FreeFire</span>
+  <label class="toggle-switch" aria-label="Toggle Tweaking FreeFire">
+    <input type="checkbox" id="switch-tweakingFreeFire">
+    <span class="slider"></span>
+  </label>
+</div>
+</div>
+    </div>
+<div class="swipe-container" id="swipeArea">
+  <div class="glow-border"></div>
+  <div class="swipe-text" id="swipeText">SWIPE TO OPEN GAME</div>
+  <div class="swipe-button" id="swipeBtn">
+    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+  </div>
+</div>
+    <div id="loader" class="loader"></div>
+    <div class="copyright">&copy; 2025 Chermodsc | Aldo Rafael Rizki</div>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
